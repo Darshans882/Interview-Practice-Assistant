@@ -107,3 +107,18 @@ Open `http://localhost:5173` in your browser. Vite automatically proxies `/api/*
 ```powershell
 backend\.venv\Scripts\python.exe -m pytest -c backend\pytest.ini backend\tests -v
 ```
+
+## Deploy to Render
+
+The root `render.yaml` defines a free FastAPI web service and a static Vite site. To deploy:
+
+1. In Render, choose **New + → Blueprint** and connect this GitHub repository.
+2. Select the branch containing `render.yaml` and apply the Blueprint.
+3. Set `LLM_API_KEY` in the backend service's environment to enable AI-generated questions and evaluations.
+
+The Blueprint generates `JWT_SECRET_KEY` and configures the frontend API URL and backend CORS origin. The frontend and backend are available at:
+
+- Frontend: `https://preppulse-frontend.onrender.com`
+- Backend health check: `https://preppulse-backend.onrender.com/api/health`
+
+**Free-tier data warning:** the backend uses SQLite on Render's ephemeral filesystem. User accounts and interview history can be lost when the service restarts or redeploys. This setup is suitable for a demo, not durable production data.
